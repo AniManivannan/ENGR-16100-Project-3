@@ -6,7 +6,7 @@ from buildhat import ForceSensor
 
 class RampController:
 
-    def __init__(self, rampMotor, routeGenerator,odometry, interval=0.05, hallEffect = 0):
+    def __init__(self, rampMotor, routeGenerator,odometry, interval=0.05, hallEffect = 18):
 
         self.rMotor = Motor(rampMotor)
         self.rgen = routeGenerator
@@ -30,20 +30,12 @@ class RampController:
                 elapsedTime = time.monotonic() - self.startTime
                 
                 if(self.hallEffect.get_force() == 1):
+                    self.rampActivated = True
                     self.rampMotor.run_for_degrees(45)
                     time.sleep(0.2)
-                    self.rampMotor.run_for_degrees(-45)
+                    self.rampMotor.run_for_degrees(-45)                    
 
-                if elapsedTime >= 4 and not self.rampActivated:
-
-                    print("Rotating ramp")
-
-                    #self.rgen.stopMotors()
-
-                    #self.rMotor.run_to_position(180)
-
-                    self.rampActivated = True
-
+                
                 print(self.odom.returnPosition("x"))
 
                 timeElapsed = time.monotonic() - loopStart
