@@ -5,7 +5,7 @@ from basehat import Button
 from Motor_Controller import MotorController
 from Odom import Odometry
 from Route_Generator import RouteGenerator
-from Ramp_Controller import RampController
+from Ramp_Controller2 import RampController
 
 
 
